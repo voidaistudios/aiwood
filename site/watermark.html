@@ -1,0 +1,360 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Void Watermark Studio · Free watermark maker for AI artists · Void AI Studios</title>
+<meta name="description" content="Design your own watermark and stamp it on your AI art. Text, logo and shape layers, templates, batch export. Free, in your browser on Windows, Mac, iPhone and Android. Your images never leave your device.">
+<link rel="canonical" href="https://voidai.studio/watermark.html">
+<meta property="og:title" content="Void Watermark Studio · Free watermark maker for AI artists">
+<meta property="og:description" content="Design your watermark and stamp it on every final render. Free, private, works on any device.">
+<meta property="og:url" content="https://voidai.studio/watermark.html"><meta property="og:type" content="website">
+<meta property="og:image" content="https://voidai.studio/assets/img/og-image.png">
+<link rel="icon" href="assets/img/favicon.png" type="image/png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Caveat:wght@600&family=Inter:wght@400;600;800&family=Montserrat:wght@400;800&family=Playfair+Display:ital,wght@0,700;1,400&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE: a quiet studio tool for artists, confident and calm
+   IDEA: a darkroom light table where the artist stamps their mark on a print
+   PICTURE: the artwork itself on the table, with the live watermark on it
+   COLOUR and TYPE: ink ground, bone panels, one tomato accent; Space Grotesk + Inter
+   LAYOUT: stage left, inspector right, export band below; stacks on phones */
+:root{color-scheme:dark;--bg:#07080B;--panel:#0F1115;--line:#262932;--ink:#E9E4D8;--mute:#A7A294;--acc:#D4A84B;--stage:#030405}
+@font-face{font-family:"Bebas Neue";src:url(/assets/fonts/bebas-neue.woff2) format("woff2");font-display:swap}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2{font-family:"Space Grotesk",Inter,sans-serif;margin:0;line-height:1.05;text-wrap:balance}
+h1{font-family:"Bebas Neue","Space Grotesk",sans-serif;font-weight:400;letter-spacing:.02em;font-size:clamp(40px,5.5vw,64px)}h2{font-size:17px;margin:18px 0 8px}
+.top{padding:clamp(20px,3vw,36px) max(3vw,16px) 16px;display:flex;flex-wrap:wrap;gap:8px 24px;align-items:end;justify-content:space-between}
+.top p{margin:6px 0 0;color:var(--mute);max-width:62ch}
+.chip{font-size:14px;border:1px solid var(--line);border-radius:999px;padding:6px 12px;color:var(--mute)}
+.app{display:grid;grid-template-columns:minmax(0,1fr) 350px;gap:16px;padding:0 max(3vw,16px) 20px}
+@media(max-width:900px){.app{grid-template-columns:minmax(0,1fr)}}
+.bar{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:10px;align-items:center}
+.btn{min-height:44px;padding:0 14px;border-radius:10px;border:1px solid var(--line);background:var(--panel);color:var(--ink);font:600 15px Inter,sans-serif;cursor:pointer;display:inline-flex;align-items:center;gap:6px}
+.btn:hover{border-color:var(--acc)}.btn.pri{background:var(--acc);border-color:var(--acc);color:#17181b}
+.btn.sm{min-height:36px;padding:0 10px;font-size:14px}
+button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible,label.btn:focus-within{outline:3px solid var(--acc);outline-offset:2px}
+.stage{background:var(--stage);border-radius:14px;display:grid;place-items:center;padding:12px;min-height:320px;position:relative}
+.stage.drop{outline:3px dashed var(--acc);outline-offset:-8px}
+#cv{max-width:100%;max-height:70vh;touch-action:pan-y pinch-zoom;display:block;border-radius:4px;cursor:grab;box-shadow:0 10px 40px rgba(0,0,0,.35)}
+.note{font-size:13px;color:var(--mute);margin:8px 2px 0}
+.strip{display:flex;gap:8px;overflow-x:auto;padding:10px 2px 4px}
+.th{flex:none;position:relative;width:72px;height:72px;border-radius:8px;overflow:hidden;border:2px solid transparent;padding:0;background:var(--panel);cursor:pointer}
+.th.on{border-color:var(--acc)}.th img{width:100%;height:100%;object-fit:cover;display:block}
+.th i{position:absolute;top:2px;right:2px;background:rgba(0,0,0,.7);color:#fff;font-style:normal;font-size:13px;width:22px;height:22px;border-radius:50%;display:grid;place-items:center}
+.insp{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:4px 16px 16px;align-self:start}
+.insp h2:first-child{margin-top:14px}
+ul{list-style:none;margin:0;padding:0;display:grid;gap:4px}
+.li{width:100%;min-height:44px;display:flex;gap:10px;align-items:center;text-align:left;border:1px solid var(--line);border-radius:10px;background:transparent;color:var(--ink);font:15px Inter,sans-serif;padding:0 12px;cursor:pointer}
+.li b{font-size:13px;color:var(--mute);width:3.6em;flex:none}.li span{overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
+.li.on{border-color:var(--acc);background:color-mix(in srgb,var(--acc) 12%,transparent)}
+label.f{display:grid;gap:4px;margin:10px 0;font-size:14px}
+label.f>span{display:flex;justify-content:space-between;gap:8px}output{color:var(--mute);font-variant-numeric:tabular-nums}
+input[type=range]{width:100%;accent-color:var(--acc);height:28px}
+select,textarea,input[type=text]{width:100%;font:16px Inter,sans-serif;padding:10px;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:var(--ink)}
+textarea{min-height:64px;resize:vertical}
+.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.ck{display:flex;align-items:center;gap:8px;min-height:40px;font-size:14px;cursor:pointer}
+.ck input[type=checkbox]{width:20px;height:20px;accent-color:var(--acc)}
+input[type=color]{width:44px;height:36px;border:1px solid var(--line);border-radius:8px;background:none;padding:2px;cursor:pointer}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:0 12px}
+.g9{display:grid;grid-template-columns:repeat(3,44px);gap:6px}
+.g9 button{height:44px;border-radius:8px;border:1px solid var(--line);background:var(--bg);cursor:pointer;position:relative}
+.g9 button::after{content:"";position:absolute;width:10px;height:10px;border-radius:2px;background:var(--mute);inset:0;margin:auto}
+.g9 button.on{border-color:var(--acc)}.g9 button.on::after{background:var(--acc)}
+.seg{display:inline-flex;border:1px solid var(--line);border-radius:10px;overflow:hidden}
+.seg button{min-height:40px;border:0;background:transparent;color:var(--ink);font:600 14px Inter,sans-serif;padding:0 12px;cursor:pointer}
+.seg button.on{background:var(--acc);color:#07080B}
+.mute{color:var(--mute);font-size:14px}
+.band{padding:clamp(20px,3vw,36px) max(3vw,16px);border-top:1px solid var(--line)}
+.res{display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:12px;margin-top:14px}
+.res figure{margin:0;background:var(--panel);border:1px solid var(--line);border-radius:12px;overflow:hidden}
+.res img{width:100%;display:block;aspect-ratio:4/3;object-fit:contain;background:repeating-conic-gradient(#8883 0 25%,#0000 0 50%) 0 0/16px 16px}
+.res figcaption{display:flex;justify-content:space-between;gap:8px;align-items:center;padding:8px 10px;font-size:13px}
+.res .btn{flex:none}
+.saved li{display:flex;gap:6px;align-items:center}.saved li span{flex:1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.hid{display:none}
+.mbar{display:none}
+@media(max-width:900px){
+ .top{padding-bottom:10px}.top p{font-size:15px}
+ .bar{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;margin:0 calc(-1*max(3vw,16px)) 10px;padding:2px max(3vw,16px)}.bar::-webkit-scrollbar{display:none}.bar>*{flex:none}
+ .stage{padding:6px;min-height:0}#cv{max-height:56vh}
+ .app{gap:12px}.insp{padding:2px 14px 14px}
+ input[type=range]{height:36px}input[type=color]{width:48px;height:40px}
+ .res{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+ .res figcaption{flex-direction:column;align-items:stretch}.res figcaption .btn{justify-content:center}
+ #saveHint{display:block!important}
+ .mbar{display:flex;gap:8px;position:fixed;left:12px;right:84px;bottom:max(12px,env(safe-area-inset-bottom));z-index:40}
+ .mbar .btn{flex:1;justify-content:center;min-height:48px;box-shadow:0 8px 24px rgba(0,0,0,.5);text-decoration:none}
+ .exrow{display:grid;grid-template-columns:auto minmax(0,1fr);gap:10px;align-items:end}
+ .exrow label.f{width:auto!important}
+ .exrow .btn{grid-column:1/-1;justify-content:center;min-height:48px}
+ body{padding-bottom:84px}
+ .band{scroll-margin-top:8px}.insp{scroll-margin-top:8px}
+}
+.up{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:0 0 12px}
+@media(max-width:420px){.upbtn{gap:8px;padding:10px;min-height:56px}.upbtn b{font-size:15px;white-space:nowrap}.upbtn small{display:none}}
+.upbtn{display:flex;align-items:center;justify-content:center;gap:12px;min-height:64px;padding:10px 16px;border-radius:12px;background:var(--acc);color:#07080B;cursor:pointer;border:1px solid var(--acc);transition:filter .15s}
+.upbtn:hover{filter:brightness(1.08)}.upbtn:focus-within{outline:3px solid #3DFF9A;outline-offset:2px}
+.upbtn+.upbtn{background:transparent;color:var(--ink);border-color:var(--acc)}
+.upbtn span{display:grid;line-height:1.25;text-align:left}.upbtn b{font-size:16px}.upbtn small{font-size:13px;opacity:.75}
+.steps{margin:0;padding-left:22px;display:grid;gap:12px;max-width:78ch}.steps li{padding-left:4px}.steps b{color:var(--ink)}.steps i,.tips i{font-style:normal;color:var(--acc)}
+details{margin-top:18px;max-width:78ch}summary{cursor:pointer;font-weight:600;min-height:44px;display:flex;align-items:center}.tips{margin:6px 0 0;padding-left:20px;display:grid;gap:8px;color:var(--mute)}
+.res video{width:100%;display:block;aspect-ratio:4/3;object-fit:contain;background:#000}
+.th b{position:absolute;left:3px;bottom:3px;background:rgba(0,0,0,.75);color:#fff;font:600 11px Inter,sans-serif;padding:1px 5px;border-radius:4px}
+@media(prefers-reduced-motion:no-preference){.res figure{animation:in .35s ease both}@keyframes in{from{opacity:0;transform:translateY(8px)}}}
+</style></head><body>
+<header class="top"><div><a href="/#tools" style="color:var(--mute);font-size:14px;font-weight:600;text-decoration:none;display:inline-block;margin-bottom:10px">← Void AI Studios</a><h1>Void Watermark Studio</h1><p>Design your own watermark and stamp it on your AI images and videos. Works in any browser on Windows, Mac, iPhone and Android. <a href="#guide" style="color:var(--acc)">How it works</a></p></div><span class="chip">Your images and videos never leave your device</span></header>
+<main class="app">
+<section>
+ <div class="bar">
+  <button class="btn" id="addText">+ Text</button>
+  <label class="btn">+ Logo<input type="file" id="logoIn" accept="image/*" class="hid"></label>
+  <button class="btn" id="addShape">+ Shape</button>
+  <select id="tpl" style="width:auto;min-height:44px" aria-label="Templates"><option value="">Templates…</option><option value="badge">Studio badge</option><option value="sign">Signature</option><option value="stamp">Round stamp</option><option value="tile">Diagonal tile</option><option value="credit">Film credit</option><option value="blank">Blank</option></select>
+  <button class="btn" id="undo">Undo</button>
+ </div>
+ <div class="up">
+  <label class="upbtn"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="9" cy="10" r="2"/><path d="M21 17l-5-5-9 8"/></svg><span><b>Upload photos</b><small>JPG, PNG, WebP</small></span><input type="file" id="imgIn" accept="image/*" multiple class="hid"></label>
+  <label class="upbtn"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="5" width="14" height="14" rx="2"/><path d="M16 10l6-4v12l-6-4z"/></svg><span><b>Upload videos</b><small>MP4, MOV, WebM</small></span><input type="file" id="vidIn" accept="video/*" multiple class="hid"></label>
+ </div>
+ <div class="stage" id="stage"><canvas id="cv" aria-label="Artwork with watermark preview"></canvas></div>
+ <p class="note" id="sampleNote">Sample artwork and watermark shown. Upload your photos or videos, or drop them onto the preview. Drag the watermark to move it.</p>
+ <div class="strip" id="strip"></div>
+</section>
+<aside class="insp" id="insp">
+ <h2>Layers</h2><ul id="layers"></ul>
+ <h2>Selected layer</h2><div id="props"></div>
+ <h2>Placement</h2>
+ <div class="row" style="align-items:start;gap:16px">
+  <div class="g9" id="g9"></div>
+  <div style="flex:1"><div class="mute" style="margin-bottom:6px">Dragging moves</div><div class="seg" id="mode"><button data-m="all" class="on">Whole mark</button><button data-m="one">One layer</button></div></div>
+ </div>
+ <label class="f"><span>Edge margin<output id="mgO"></output></span><input type="range" id="mg" min="0" max="100"></label>
+ <label class="ck"><input type="checkbox" id="tileOn"> Repeat across the whole image</label>
+ <div class="two" id="tileSet"><label class="f"><span>Spacing<output id="tgO"></output></span><input type="range" id="tg" min="10" max="300"></label><label class="f"><span>Angle<output id="taO"></output></span><input type="range" id="ta" min="-90" max="90"></label></div>
+ <h2>My watermarks</h2>
+ <div class="row"><input type="text" id="svName" placeholder="Name this design" style="flex:1"><button class="btn sm" id="svBtn">Save</button></div>
+ <ul class="saved" id="saved" style="margin-top:8px"></ul>
+</aside>
+</main>
+<section class="band" id="export">
+ <h2 style="font-size:24px;margin:0 0 6px">Export</h2>
+ <p class="mute" style="margin:0 0 12px">Images export at full resolution in the format you pick. Videos are re-recorded with your watermark and sound, so they take as long as they play: keep this tab open until they finish. They save as MP4 where the browser can (Safari, recent Chrome), otherwise WebM.</p>
+ <div class="row exrow">
+  <select id="fmt" style="width:auto;min-height:44px" aria-label="Format"><option value="image/png">PNG</option><option value="image/jpeg">JPG</option><option value="image/webp">WebP</option></select>
+  <label class="f" style="margin:0;width:180px"><span>Quality<output id="qO"></output></span><input type="range" id="q" min="50" max="100" value="92"></label>
+  <button class="btn pri" id="expAll">Watermark all</button>
+  <button class="btn" id="expMark">Watermark only (transparent PNG)</button>
+  <button class="btn" id="dlAll">Download all</button>
+ </div>
+ <p class="mute" id="prog" role="status" aria-live="polite" style="margin:12px 0 0"></p>
+ <div class="res" id="res"></div>
+ <p class="mute" id="saveHint" style="margin:10px 0 0;display:none">On a phone: if a download doesn't start, press and hold the photo or video and choose Save.</p>
+</section>
+<nav class="mbar" aria-label="Quick actions"><a class="btn" href="#insp" id="mEdit">Edit layer</a><a class="btn pri" href="#export" id="mGo">Watermark all</a></nav>
+<section class="band" id="guide">
+ <h2 style="font-size:24px;margin:0 0 14px">How to use Void Watermark Studio</h2>
+ <ol class="steps">
+  <li><b>Pick a starting point.</b> Open <i>Templates</i> and choose Studio badge, Signature, Round stamp, Diagonal tile or Film credit, or Blank to start from nothing.</li>
+  <li><b>Make it yours.</b> Tap a layer on the preview or in the Layers list. Change the text, font, colour, size, opacity and rotation. Add an outline, shadow or background so it reads on light and dark images.</li>
+  <li><b>Add your logo.</b> Tap <i>+ Logo</i> and choose a PNG with a transparent background. Use <i>+ Shape</i> for a badge, ring or line behind your text.</li>
+  <li><b>Place it.</b> Tap a square in <i>Placement</i> to pin it to a corner or edge. It stays there on square, wide and tall images and videos. Or drag it anywhere. Switch <i>Dragging moves</i> to <i>One layer</i> to arrange the pieces.</li>
+  <li><b>Protect the whole frame (optional).</b> Turn on <i>Repeat across the whole image</i> for a tiled watermark that's hard to crop out. Set spacing and angle.</li>
+  <li><b>Save your design.</b> Name it under <i>My watermarks</i> and tap <i>Save</i>. Next time, tap <i>Use</i> and it's back.</li>
+  <li><b>Add your work.</b> Tap <i>Upload photos</i> or <i>Upload videos</i> above the preview, or drop files on it. Tap a thumbnail to check how the watermark sits on each one.</li>
+  <li><b>Export.</b> Tap <i>Watermark all</i>, then <i>Download</i> on each result or <i>Download all</i>. Images are instant. A video takes as long as it plays, so keep the tab open. On a phone, if nothing downloads, long-press the result and choose Save.</li>
+ </ol>
+ <details><summary>Tips for AI artists</summary><ul class="tips">
+  <li>Keep corner marks small (about 3% of the image) so they don't distract from your work, and use the tile option for previews you send to clients.</li>
+  <li>For Instagram and X, place the watermark slightly inside the edge (Edge margin 30–50) so the app's crop doesn't cut it off.</li>
+  <li>Use <i>Watermark only (transparent PNG)</i> to get your watermark as a file for CapCut, Premiere or DaVinci Resolve.</li>
+  <li>For long or 4K videos, a desktop computer is fastest. Shorter clips (Reels, Shorts, AI clips) work well on phones.</li>
+ </ul></details>
+</section>
+<script>
+{
+const $=s=>document.querySelector(s);
+const cv=$('#cv'),cx=cv.getContext('2d');
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const FONTS=['Inter','Space Grotesk','Montserrat','Playfair Display','Bebas Neue','Caveat'];
+let uid=1;const nid=()=>'L'+(uid++)+Math.random().toString(36).slice(2,5);
+const T=o=>Object.assign({id:nid(),type:'text',dx:0,dy:0,s:.03,rot:0,op:1,color:'#ffffff',text:'Text',font:'Inter',weight:'800',italic:false,ls:0,stroke:false,strokeColor:'#000000',shadow:true,bg:false,bgColor:'#000000'},o);
+const S=o=>Object.assign({id:nid(),type:'shape',dx:0,dy:0,s:.2,ar:.25,rot:0,op:.6,color:'#0b0b0d',kind:'pill'},o);
+const G=o=>Object.assign({id:nid(),type:'logo',dx:0,dy:0,s:.1,rot:0,op:.9,src:''},o);
+const base=o=>Object.assign({snap:'br',ax:.5,ay:.5,margin:.03,tile:{on:false,gap:.8,angle:-30},layers:[]},o);
+const TPL={
+ badge:()=>base({layers:[S({s:.25,ar:.24,op:.6}),T({dy:-.009,s:.026,text:'VOID AI STUDIOS',font:'Space Grotesk',weight:'700',ls:.06,shadow:false}),T({dy:.017,s:.012,text:'made with AI',weight:'400',op:.8,shadow:false})]}),
+ sign:()=>base({layers:[T({s:.05,text:'© Your Name',font:'Caveat',weight:'600',op:.9})]}),
+ stamp:()=>base({snap:'bl',layers:[S({kind:'ring',s:.12,ar:1,color:'#ffffff',op:.85}),T({dy:-.006,s:.034,text:'VA',font:'Bebas Neue',weight:'400',shadow:false}),T({dy:.026,s:.01,text:'AI ARTIST',weight:'600',ls:.15,shadow:false})]}),
+ tile:()=>base({snap:'mc',tile:{on:true,gap:.9,angle:-30},layers:[T({s:.022,rot:-30,op:.28,text:'@yourhandle',font:'Montserrat',weight:'800',shadow:false})]}),
+ credit:()=>base({snap:'bc',layers:[S({kind:'line',s:.12,ar:.02,color:'#ffffff',op:.7,dy:-.022}),T({s:.024,text:'A film by Your Name',font:'Playfair Display',weight:'400',italic:true,op:.95})]}),
+ blank:()=>base({})
+};
+let D,sel=null,imgs=[],idx=0,mode='all',hist=[],pend=false,results=[],last=null;
+const cache=new Map();
+function img(src){if(!src)return null;let i=cache.get(src);if(!i){i=new Image();i.onload=()=>draw();i.src=src;cache.set(src,i)}return i.complete&&i.naturalWidth?i:null}
+function mark(){if(pend)return;hist.push(JSON.stringify(D));if(hist.length>60)hist.shift();pend=true;setTimeout(()=>pend=false,700)}
+function save(){try{localStorage.setItem('void-wm-current',JSON.stringify(D))}catch(e){}}
+function font(c,L,fs){c.font=`${L.italic?'italic ':''}${L.weight} ${fs}px "${L.font}", sans-serif`;if('letterSpacing'in c)c.letterSpacing=(L.ls*fs).toFixed(2)+'px'}
+function measure(c,L,u){
+ if(L.type==='text'){const fs=L.s*u;font(c,L,fs);const ln=String(L.text||' ').split('\n');let w=0;for(const l of ln)w=Math.max(w,c.measureText(l).width);let h=ln.length*fs*1.15;if(L.bg){w+=fs*.8;h+=fs*.45}if('letterSpacing'in c)c.letterSpacing='0px';return{w:Math.max(w,4),h,fs,ln}}
+ const w=L.s*u;if(L.type==='logo'){const i=img(L.src);return{w,h:i?w*i.naturalHeight/i.naturalWidth:w,i}}
+ return{w,h:Math.max(2,w*L.ar)}}
+function layout(c,W,H,d){const u=Math.sqrt(W*H),items=[];let x0=1e9,y0=1e9,x1=-1e9,y1=-1e9;
+ for(const L of d.layers){const m=measure(c,L,u),ox=L.dx*u,oy=L.dy*u,a=L.rot*Math.PI/180,cs=Math.abs(Math.cos(a)),sn=Math.abs(Math.sin(a));
+  const bw=(m.w*cs+m.h*sn)/2,bh=(m.w*sn+m.h*cs)/2;x0=Math.min(x0,ox-bw);x1=Math.max(x1,ox+bw);y0=Math.min(y0,oy-bh);y1=Math.max(y1,oy+bh);items.push({L,m,ox,oy})}
+ if(!items.length)x0=y0=x1=y1=0;return{u,items,b:{x0,y0,x1,y1}}}
+function anchor(d,W,H,b,u){const g=d.margin*u,s=d.snap;if(!s)return[d.ax*W,d.ay*H];
+ const x=s[1]==='l'?g-b.x0:s[1]==='r'?W-g-b.x1:W/2-(b.x0+b.x1)/2,y=s[0]==='t'?g-b.y0:s[0]==='b'?H-g-b.y1:H/2-(b.y0+b.y1)/2;return[x,y]}
+function rr(c,x,y,w,h,r){c.beginPath();if(c.roundRect)c.roundRect(x,y,w,h,r);else c.rect(x,y,w,h)}
+function drawLayer(c,L,m){
+ if(L.type==='text'){const fs=m.fs;if(L.bg){c.fillStyle=L.bgColor;rr(c,-m.w/2,-m.h/2,m.w,m.h,fs*.28);c.fill()}
+  font(c,L,fs);c.textAlign='center';c.textBaseline='middle';if(L.shadow){c.shadowColor='rgba(0,0,0,.55)';c.shadowBlur=fs*.18;c.shadowOffsetY=fs*.04}
+  m.ln.forEach((l,i)=>{const y=(i-(m.ln.length-1)/2)*fs*1.15;if(L.stroke){c.lineWidth=fs*.08;c.strokeStyle=L.strokeColor;c.lineJoin='round';c.strokeText(l,0,y)}c.fillStyle=L.color;c.fillText(l,0,y)});
+  if('letterSpacing'in c)c.letterSpacing='0px';return}
+ if(L.type==='logo'){if(m.i)c.drawImage(m.i,-m.w/2,-m.h/2,m.w,m.h);else{c.strokeStyle='#fff';c.setLineDash([6,6]);c.strokeRect(-m.w/2,-m.h/2,m.w,m.h)}return}
+ c.fillStyle=c.strokeStyle=L.color;const{w,h}=m;
+ if(L.kind==='circle'){c.beginPath();c.ellipse(0,0,w/2,h/2,0,0,7);c.fill()}
+ else if(L.kind==='ring'){const lw=Math.max(1,w*.045);c.lineWidth=lw;c.beginPath();c.ellipse(0,0,w/2-lw/2,h/2-lw/2,0,0,7);c.stroke()}
+ else{rr(c,-w/2,-h/2,w,h,L.kind==='pill'?h/2:L.kind==='line'?0:h*.12);c.fill()}}
+function items(c,R,ax,ay){for(const it of R.items){c.save();c.translate(ax+it.ox,ay+it.oy);c.rotate(it.L.rot*Math.PI/180);c.globalAlpha=it.L.op;drawLayer(c,it.L,it.m);c.restore()}}
+function paint(c,W,H,d){const R=layout(c,W,H,d),[ax,ay]=anchor(d,W,H,R.b,R.u);
+ if(d.tile.on&&R.items.length){const b=R.b,pw=Math.ceil(b.x1-b.x0)+4,ph=Math.ceil(b.y1-b.y0)+4,o=document.createElement('canvas');o.width=pw;o.height=ph;items(o.getContext('2d'),R,2-b.x0,2-b.y0);
+  const sx=pw*(1+d.tile.gap),sy=ph*(1+d.tile.gap),a=d.tile.angle*Math.PI/180,ca=Math.cos(a),sa=Math.sin(a),n=Math.min(80,Math.ceil(Math.hypot(W,H)/Math.min(sx,sy))+1);
+  for(let j=-n;j<=n;j++)for(let i=-n;i<=n;i++){const lx=i*sx+(j&1)*sx/2,ly=j*sy,px=ax+lx*ca-ly*sa,py=ay+lx*sa+ly*ca;if(px<-pw||py<-ph||px>W+pw||py>H+ph)continue;c.drawImage(o,px+b.x0-2,py+b.y0-2)}}
+ else items(c,R,ax,ay);return{R,ax,ay,W,H}}
+const cur=()=>imgs[idx];
+const dims=im=>[im.videoWidth||im.naturalWidth||im.width,im.videoHeight||im.naturalHeight||im.height];
+function draw(){const e=cur();if(!e)return;const im=e.img,[iw,ih]=dims(im),sc=Math.min(1,1600/Math.max(iw,ih)),W=Math.round(iw*sc),H=Math.round(ih*sc);
+ if(cv.width!==W||cv.height!==H){cv.width=W;cv.height=H}cx.clearRect(0,0,W,H);cx.drawImage(im,0,0,W,H);last=paint(cx,W,H,D);
+ const it=last.R.items.find(i=>i.L.id===sel);if(it){const k=W/(cv.clientWidth||W);cx.save();cx.translate(last.ax+it.ox,last.ay+it.oy);cx.rotate(it.L.rot*Math.PI/180);cx.setLineDash([6*k,4*k]);cx.lineWidth=2*k;cx.strokeStyle='#3DFF9A';const p=4*k;cx.strokeRect(-it.m.w/2-p,-it.m.h/2-p,it.m.w+2*p,it.m.h+2*p);cx.restore()}}
+/* dragging */
+let drag=null;
+function pt(e){const r=cv.getBoundingClientRect();return[(e.clientX-r.left)*cv.width/r.width,(e.clientY-r.top)*cv.height/r.height]}
+function hit(x,y){if(!last)return null;const R=last.R;for(let i=R.items.length-1;i>=0;i--){const it=R.items[i],a=-it.L.rot*Math.PI/180,dx=x-last.ax-it.ox,dy=y-last.ay-it.oy,lx=dx*Math.cos(a)-dy*Math.sin(a),ly=dx*Math.sin(a)+dy*Math.cos(a);if(Math.abs(lx)<=it.m.w/2+6&&Math.abs(ly)<=it.m.h/2+6)return it.L}return null}
+cv.addEventListener('touchstart',e=>{const t=e.touches[0];if(!t||e.touches.length>1)return;const[x,y]=pt(t);if(hit(x,y))e.preventDefault()},{passive:false});
+cv.addEventListener('touchmove',e=>{if(drag&&e.cancelable)e.preventDefault()},{passive:false});
+cv.addEventListener('pointerdown',e=>{const[x,y]=pt(e),L=hit(x,y);if(!L){if(sel){sel=null;panel();draw()}return}
+ if(sel!==L.id){sel=L.id;panel()}cv.setPointerCapture(e.pointerId);cv.style.cursor='grabbing';drag={x,y,L,dx:L.dx,dy:L.dy,ax:last.ax,ay:last.ay,moved:false};draw()});
+cv.addEventListener('pointermove',e=>{if(!drag)return;const[x,y]=pt(e),mx=x-drag.x,my=y-drag.y;if(!drag.moved){if(Math.hypot(mx,my)<3)return;mark();drag.moved=true}
+ if(mode==='all'){D.snap=null;D.ax=(drag.ax+mx)/last.W;D.ay=(drag.ay+my)/last.H;syncG9()}else{drag.L.dx=drag.dx+mx/last.R.u;drag.L.dy=drag.dy+my/last.R.u}draw()});
+const end=()=>{if(drag){drag=null;cv.style.cursor='grab';save()}};cv.addEventListener('pointerup',end);cv.addEventListener('pointercancel',end);
+/* layers */
+const curL=()=>D.layers.find(l=>l.id===sel);
+function add(L){mark();if(D.layers.length){const r=layout(cx,last?last.W:1000,last?last.H:1000,D);L.dy=r.b.y0/r.u-L.s*.6}D.layers.push(L);sel=L.id;panel();draw();save()}
+$('#addText').onclick=()=>add(T({text:'Your text'}));
+$('#addShape').onclick=()=>add(S({}));
+function readLogo(f,cb){const r=new FileReader();r.onload=()=>{const i=new Image();i.onload=()=>{const k=Math.min(1,800/Math.max(i.width,i.height)),c=document.createElement('canvas');c.width=Math.round(i.width*k);c.height=Math.round(i.height*k);c.getContext('2d').drawImage(i,0,0,c.width,c.height);cb(c.toDataURL('image/png'))};i.src=r.result};r.readAsDataURL(f)}
+$('#logoIn').onchange=e=>{const f=e.target.files[0];if(f)readLogo(f,src=>add(G({src})));e.target.value=''};
+$('#tpl').onchange=e=>{const v=e.target.value;if(!v)return;mark();D=TPL[v]();sel=null;e.target.value='';panel();syncD();draw();save()};
+$('#undo').onclick=()=>{const s=hist.pop();if(!s)return;D=JSON.parse(s);if(!curL())sel=null;panel();syncD();draw();save()};
+const rng=(k,l,mn,mx,m,v,u='')=>`<label class="f"><span>${l}<output>${Math.round(v*m)}${u}</output></span><input type="range" data-k="${k}" data-m="${m}" data-u="${u}" min="${mn}" max="${mx}" value="${Math.round(v*m)}"></label>`;
+const ck=(k,l,v,ck2='')=>`<label class="ck"><input type="checkbox" data-k="${k}" ${v?'checked':''}> ${l}${ck2}</label>`;
+const col=(k,v)=>`<input type="color" data-k="${k}" value="${esc(v)}" aria-label="${k}">`;
+function props(L){let h='';
+ if(L.type==='text')h+=`<label class="f"><span>Text</span><textarea data-k="text">${esc(L.text)}</textarea></label>
+ <div class="two"><label class="f"><span>Font</span><select data-k="font">${FONTS.map(f=>`<option ${f===L.font?'selected':''}>${f}</option>`).join('')}</select></label>
+ <label class="f"><span>Weight</span><select data-k="weight">${['400','600','700','800'].map(w=>`<option ${w===L.weight?'selected':''}>${w}</option>`).join('')}</select></label></div>
+ <div class="row"><span class="mute">Colour</span>${col('color',L.color)}${ck('italic','Italic',L.italic)}${ck('shadow','Shadow',L.shadow)}</div>
+ <div class="row">${ck('stroke','Outline',L.stroke)}${col('strokeColor',L.strokeColor)}${ck('bg','Background',L.bg)}${col('bgColor',L.bgColor)}</div>
+ ${rng('s','Size',5,200,1000,L.s)}${rng('ls','Letter spacing',-5,50,100,L.ls)}`;
+ if(L.type==='logo')h+=`<label class="btn sm" style="margin:8px 0">Replace logo<input type="file" id="logoRep" accept="image/*" class="hid"></label><p class="mute" style="margin:0">A PNG with a transparent background looks best.</p>${rng('s','Size',20,800,1000,L.s)}`;
+ if(L.type==='shape')h+=`<div class="two"><label class="f"><span>Shape</span><select data-k="kind">${['pill','rect','circle','ring','line'].map(k=>`<option ${k===L.kind?'selected':''}>${k}</option>`).join('')}</select></label><label class="f"><span>Colour</span>${col('color',L.color)}</label></div>${rng('s','Width',20,800,1000,L.s)}${rng('ar','Height',1,200,100,L.ar,'%')}`;
+ h+=`<div class="two">${rng('op','Opacity',5,100,100,L.op,'%')}${rng('rot','Rotation',-180,180,1,L.rot,'°')}</div>
+ <div class="row"><button class="btn sm" data-act="up">Bring forward</button><button class="btn sm" data-act="down">Send back</button><button class="btn sm" data-act="dup">Duplicate</button><button class="btn sm" data-act="del">Delete</button></div>`;return h}
+const lname=l=>l.type==='text'?(l.text.split('\n')[0]||' '):l.type==='shape'?l.kind:'image';
+function list(){$('#layers').innerHTML=D.layers.slice().reverse().map(l=>`<li><button class="li${l.id===sel?' on':''}" data-pick="${esc(l.id)}"><b>${l.type==='text'?'Text':l.type==='logo'?'Logo':'Shape'}</b><span>${esc(lname(l))}</span></button></li>`).join('')||'<li class="mute">No layers yet. Add text, a logo or a shape.</li>'}
+function panel(){list();const L=curL();$('#props').innerHTML=L?props(L):'<p class="mute">Tap a layer on the image, or in the list above, to edit it.</p>'}
+$('#layers').onclick=e=>{const b=e.target.closest('[data-pick]');if(b){sel=b.dataset.pick;panel();draw()}};
+$('#props').addEventListener('input',e=>{const t=e.target,k=t.dataset.k,L=curL();if(!k||!L)return;mark();
+ L[k]=t.type==='checkbox'?t.checked:t.type==='range'?(+t.value)/(+t.dataset.m):t.value;const o=t.closest('label')?.querySelector('output');if(o)o.textContent=t.value+(t.dataset.u||'');
+ if(k==='font'||k==='weight'||k==='italic')document.fonts.load(`${L.italic?'italic ':''}${L.weight} 40px "${L.font}"`).then(draw,draw);if(k==='text'||k==='kind')list();draw();save()});
+$('#props').addEventListener('change',e=>{if(e.target.id==='logoRep'){const f=e.target.files[0],L=curL();if(f&&L)readLogo(f,src=>{mark();L.src=src;draw();save()})}});
+$('#props').addEventListener('click',e=>{const a=e.target.closest('[data-act]')?.dataset.act,L=curL();if(!a||!L)return;mark();const i=D.layers.indexOf(L);
+ if(a==='del'){D.layers.splice(i,1);sel=null}else if(a==='dup'){const c=Object.assign({},JSON.parse(JSON.stringify(L)),{id:nid(),dx:L.dx+.02,dy:L.dy+.02});D.layers.splice(i+1,0,c);sel=c.id}
+ else if(a==='up'&&i<D.layers.length-1)[D.layers[i],D.layers[i+1]]=[D.layers[i+1],D.layers[i]];else if(a==='down'&&i>0)[D.layers[i],D.layers[i-1]]=[D.layers[i-1],D.layers[i]];panel();draw();save()});
+/* placement */
+const SN=['tl','tc','tr','ml','mc','mr','bl','bc','br'],SNL={t:'top',m:'middle',b:'bottom',l:'left',c:'centre',r:'right'};
+$('#g9').innerHTML=SN.map(s=>`<button data-s="${s}" aria-label="${SNL[s[0]]} ${SNL[s[1]]}"></button>`).join('');
+function syncG9(){for(const b of $('#g9').children)b.classList.toggle('on',b.dataset.s===D.snap)}
+$('#g9').onclick=e=>{const s=e.target.dataset.s;if(!s)return;mark();D.snap=s;syncG9();draw();save()};
+$('#mode').onclick=e=>{const m=e.target.dataset.m;if(!m)return;mode=m;for(const b of $('#mode').children)b.classList.toggle('on',b.dataset.m===m)};
+function syncD(){syncG9();$('#mg').value=Math.round(D.margin*1000);$('#mgO').textContent=$('#mg').value;$('#tileOn').checked=D.tile.on;$('#tileSet').style.display=D.tile.on?'':'none';$('#tg').value=Math.round(D.tile.gap*100);$('#tgO').textContent=$('#tg').value+'%';$('#ta').value=D.tile.angle;$('#taO').textContent=D.tile.angle+'°'}
+$('#mg').oninput=e=>{mark();D.margin=e.target.value/1000;$('#mgO').textContent=e.target.value;draw();save()};
+$('#tileOn').onchange=e=>{mark();D.tile.on=e.target.checked;syncD();draw();save()};
+$('#tg').oninput=e=>{mark();D.tile.gap=e.target.value/100;$('#tgO').textContent=e.target.value+'%';draw();save()};
+$('#ta').oninput=e=>{mark();D.tile.angle=+e.target.value;$('#taO').textContent=e.target.value+'°';draw();save()};
+/* saved designs */
+function getSaved(){try{return JSON.parse(localStorage.getItem('void-wm-saved')||'[]')}catch(e){return[]}}
+function showSaved(){const s=getSaved();$('#saved').innerHTML=s.length?s.map((d,i)=>`<li><span>${esc(d.name)}</span><button class="btn sm" data-load="${i}">Use</button><button class="btn sm" data-rm="${i}">Remove</button></li>`).join(''):'<li class="mute">Saved designs show up here, on this device.</li>'}
+$('#svBtn').onclick=()=>{const s=getSaved(),name=$('#svName').value.trim()||'Watermark '+(s.length+1);s.unshift({name,d:D});try{localStorage.setItem('void-wm-saved',JSON.stringify(s));$('#svName').value=''}catch(e){$('#svName').value='';$('#svName').placeholder='Storage full or unavailable here'}showSaved()};
+$('#saved').onclick=e=>{const s=getSaved(),l=e.target.dataset.load,r=e.target.dataset.rm;if(l!=null){mark();D=JSON.parse(JSON.stringify(s[l].d));sel=null;panel();syncD();draw();save()}if(r!=null){s.splice(r,1);try{localStorage.setItem('void-wm-saved',JSON.stringify(s))}catch(e){}showSaved()}};
+/* images */
+function strip(){$('#strip').innerHTML=imgs.map((m,i)=>`<button class="th${i===idx?' on':''}" data-i="${i}" aria-label="${esc(m.name)}"><img src="${m.thumb||m.url}" alt="">${m.video?`<b>${tm(m.dur)}</b>`:''}${m.sample?'':`<i data-x="${i}">×</i>`}</button>`).join('')}
+$('#strip').onclick=e=>{const x=e.target.dataset.x;if(x!=null){imgs.splice(+x,1);if(!imgs.length)sampleImg();idx=Math.min(idx,imgs.length-1);strip();draw();return}const b=e.target.closest('[data-i]');if(b){idx=+b.dataset.i;strip();draw()}};
+const tm=t=>{t=Math.round(t||0);return Math.floor(t/60)+':'+String(t%60).padStart(2,'0')};
+function loadVideo(f){return new Promise(res=>{const url=URL.createObjectURL(f),v=document.createElement('video');v.muted=true;v.playsInline=true;v.preload='auto';v.src=url;
+ let done=false;const fail=()=>{if(!done){done=true;URL.revokeObjectURL(url);res(null)}};setTimeout(fail,15000);v.onerror=fail;
+ v.onloadedmetadata=()=>{v.currentTime=Math.min(.5,(v.duration||1)/3)};
+ v.onseeked=()=>{if(done)return;done=true;const c=document.createElement('canvas'),k=160/Math.max(v.videoWidth,v.videoHeight,1);c.width=Math.max(1,Math.round(v.videoWidth*k));c.height=Math.max(1,Math.round(v.videoHeight*k));
+  c.getContext('2d').drawImage(v,0,0,c.width,c.height);res({name:f.name.replace(/\.[^.]+$/,''),img:v,url,thumb:c.toDataURL('image/jpeg',.7),video:true,dur:v.duration})}})}
+async function addFiles(fs){const add=[];let bad=0;for(const f of fs){
+  if(f.type.startsWith('video/')){const m=await loadVideo(f);if(m)add.push(m);else bad++;continue}
+  if(!f.type.startsWith('image/'))continue;const url=URL.createObjectURL(f),i=new Image();i.src=url;try{await i.decode()}catch(e){bad++;continue}add.push({name:f.name.replace(/\.[^.]+$/,''),img:i,url})}
+ if(!add.length){if(bad)$('#sampleNote').textContent='That file could not be opened in this browser. For videos, try MP4.';return}
+ imgs=imgs.filter(m=>!m.sample);idx=imgs.length;imgs.push(...add);const nv=imgs.filter(m=>m.video).length,ni=imgs.length-nv;
+ $('#sampleNote').textContent=[ni?ni+' image'+(ni>1?'s':''):'',nv?nv+' video'+(nv>1?'s':''):''].filter(Boolean).join(' and ')+' loaded. Tap a thumbnail to preview it with your watermark.'+(bad?' '+bad+' file'+(bad>1?'s':'')+' could not be opened.':'');strip();draw()}
+$('#imgIn').onchange=$('#vidIn').onchange=e=>{const fs=[...e.target.files];e.target.value='';addFiles(fs)};
+const st=$('#stage');st.ondragover=e=>{e.preventDefault();st.classList.add('drop')};st.ondragleave=()=>st.classList.remove('drop');st.ondrop=e=>{e.preventDefault();st.classList.remove('drop');addFiles([...e.dataTransfer.files])};
+function sampleImg(){const c=document.createElement('canvas');c.width=1600;c.height=1000;const g=c.getContext('2d'),sky=g.createLinearGradient(0,0,0,1000);sky.addColorStop(0,'#0f2a3a');sky.addColorStop(.55,'#d0674a');sky.addColorStop(1,'#f3b46a');g.fillStyle=sky;g.fillRect(0,0,1600,1000);
+ const sun=g.createRadialGradient(1050,560,10,1050,560,420);sun.addColorStop(0,'#fff3d6');sun.addColorStop(.12,'#ffd28a');sun.addColorStop(1,'rgba(255,170,90,0)');g.fillStyle=sun;g.fillRect(0,0,1600,1000);
+ [['#5b2c3a',520,90,.004],['#3a1f30',620,70,.007],['#1d1222',730,50,.011]].forEach(([cl,y,a,f],k)=>{g.fillStyle=cl;g.beginPath();g.moveTo(0,1000);for(let x=0;x<=1600;x+=10)g.lineTo(x,y-a*Math.sin(x*f+k*2)-a*.5*Math.sin(x*f*2.7+k));g.lineTo(1600,1000);g.fill()});
+ g.fillStyle='rgba(255,220,170,.5)';for(let i=0;i<14;i++)g.fillRect(1050-160+i*7-i*i*.4,800+i*12,320-i*14,3);
+ imgs=[{name:'sample-artwork',img:c,url:c.toDataURL('image/jpeg',.6),sample:true}];idx=0}
+/* export */
+const toBlob=(c,t,q)=>new Promise(r=>c.toBlob(r,t,q));
+async function render(im,only){const[W,H]=dims(im),c=document.createElement('canvas');c.width=W;c.height=H;const g=c.getContext('2d');if(!only)g.drawImage(im,0,0);paint(g,W,H,D);return c}
+function showRes(){$('#res').innerHTML=results.map((r,i)=>`<figure>${r.video?`<video src="${r.url}" controls playsinline preload="metadata"></video>`:`<img src="${r.url}" alt="${esc(r.file)}">`}<figcaption><span style="overflow:hidden;text-overflow:ellipsis;white-space:nowrap">${esc(r.file)}</span><button class="btn sm" data-dl="${i}">Download</button></figcaption></figure>`).join('')}
+let dls=null;try{window.claude&&claude.use&&claude.use('downloads').then(d=>dls=d,()=>{})}catch(e){}
+async function saveOne(r){if(dls){try{await dls.save({filename:r.file,data:r.blob});return true}catch(e){if(e&&e.code==='declined')return false;if(e&&e.code==='rate_limited'){await new Promise(z=>setTimeout(z,1500));return saveOne(r)}}}
+ const a=document.createElement('a');a.href=r.url;a.download=r.file;document.body.appendChild(a);a.click();a.remove();return true}
+$('#res').onclick=e=>{const i=e.target.dataset.dl;if(i!=null)saveOne(results[+i])};
+$('#q').oninput=e=>$('#qO').textContent=e.target.value;$('#qO').textContent=$('#q').value;
+function vmime(){if(!window.MediaRecorder)return'';for(const t of['video/mp4;codecs=avc1.42E01E,mp4a.40.2','video/mp4;codecs=avc1,mp4a','video/mp4','video/webm;codecs=vp9,opus','video/webm;codecs=vp8,opus','video/webm'])if(MediaRecorder.isTypeSupported(t))return t;return''}
+let actx=null;
+async function recordVideo(m,onp){const t=vmime();if(!t)throw new Error('This browser can\u2019t record video. Try Chrome, Edge or Safari.');
+ const v=document.createElement('video');v.src=m.url;v.playsInline=true;v.preload='auto';v.muted=false;v.volume=1;
+ await new Promise((ok,no)=>{v.onloadedmetadata=ok;v.onerror=()=>no(new Error('Could not read '+m.name))});
+ let[W,H]=dims(v);const k=Math.min(1,1920/Math.max(W,H));W=Math.round(W*k/2)*2;H=Math.round(H*k/2)*2;
+ const c=document.createElement('canvas');c.width=W;c.height=H;const g=c.getContext('2d');
+ const ov=document.createElement('canvas');ov.width=W;ov.height=H;paint(ov.getContext('2d'),W,H,D);
+ const frame=()=>{g.drawImage(v,0,0,W,H);g.drawImage(ov,0,0)};frame();
+ const stream=c.captureStream(30);
+ try{actx=actx||new(window.AudioContext||window.webkitAudioContext)();if(actx.state==='suspended')await actx.resume();const src=actx.createMediaElementSource(v),dst=actx.createMediaStreamDestination();src.connect(dst);dst.stream.getAudioTracks().forEach(a=>stream.addTrack(a))}catch(e){v.muted=true}
+ const rec=new MediaRecorder(stream,{mimeType:t,videoBitsPerSecond:Math.max(4e6,Math.min(16e6,W*H*30*.12))}),parts=[];
+ rec.ondataavailable=e=>{if(e.data&&e.data.size)parts.push(e.data)};
+ const stopped=new Promise(ok=>rec.onstop=ok);
+ let on=true;const loop=()=>{if(!on)return;frame();onp(v.duration?v.currentTime/v.duration:0);v.requestVideoFrameCallback?v.requestVideoFrameCallback(loop):requestAnimationFrame(loop)};
+ v.currentTime=0;await new Promise(ok=>{v.onseeked=ok;setTimeout(ok,800)});
+ rec.start(1000);await v.play();loop();
+ await new Promise(ok=>{v.onended=ok;v.onerror=ok});on=false;frame();rec.stop();await stopped;stream.getTracks().forEach(x=>x.stop());
+ const type=t.split(';')[0];return{blob:new Blob(parts,{type}),ext:type==='video/mp4'?'mp4':'webm'}}
+$('#expAll').onclick=async e=>{const b=e.target;if(b.disabled)return;b.disabled=true;b.textContent='Working…';results.forEach(r=>URL.revokeObjectURL(r.url));results=[];showRes();const t=$('#fmt').value,ext={'image/png':'png','image/jpeg':'jpg','image/webp':'webp'}[t],pg=$('#prog');
+ const vids=imgs.filter(m=>m.video).length;let vi=0;
+ for(const m of imgs){
+  if(m.video){vi++;try{const r=await recordVideo(m,p=>{pg.textContent=`Video ${vi} of ${vids}: ${m.name} \u00b7 ${Math.round(p*100)}% \u00b7 keep this tab open`});results.push({file:m.name+'-watermarked.'+r.ext,blob:r.blob,url:URL.createObjectURL(r.blob),video:true});showRes()}catch(err){pg.textContent=err.message||'Video failed.'}continue}
+  const blob=await toBlob(await render(m.img),t,$('#q').value/100);if(blob)results.push({file:m.name+'-watermarked.'+ext,blob,url:URL.createObjectURL(blob)})}
+ showRes();if(vids&&results.some(r=>r.video))pg.textContent='Done. '+results.length+' file'+(results.length>1?'s':'')+' ready.';else if(!vids)pg.textContent='';b.disabled=false;b.textContent='Watermark all'};
+$('#expMark').onclick=async()=>{const blob=await toBlob(await render(cur().img,true),'image/png');if(blob){results.unshift({file:'my-watermark.png',blob,url:URL.createObjectURL(blob)});showRes()}};
+$('#dlAll').onclick=async()=>{for(const r of results){if(!(await saveOne(r)))break}};
+/* phone quick bar */
+$('#mGo').onclick=e=>{e.preventDefault();$('#export').scrollIntoView({behavior:'smooth'});$('#expAll').click()};
+$('#mEdit').onclick=e=>{e.preventDefault();$('#insp').scrollIntoView({behavior:'smooth'})};
+/* start */
+try{const s=JSON.parse(localStorage.getItem('void-wm-current')||'null');D=s&&s.layers?s:TPL.badge()}catch(e){D=TPL.badge()}
+sampleImg();strip();panel();syncD();showSaved();draw();
+new ResizeObserver(()=>draw()).observe(cv.parentElement);
+document.fonts.ready.then(draw);Promise.all(FONTS.map(f=>document.fonts.load(`700 40px "${f}"`))).then(draw,draw);document.fonts.load('italic 400 40px "Playfair Display"').then(draw,draw);
+}
+</script>
+<script src="/assets/js/void-guide.js?v=20261129" defer></script>
+</body></html>

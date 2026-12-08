@@ -1,0 +1,125 @@
+<!doctype html>
+<html lang="en">
+<head>
+<!-- Google tag (Google Analytics) -->
+<script async src="https://www.googletagmanager.com/gtm.js?id=GTM-TCSGJTJH"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Organization","name":"Void AI Studios","url":"https://voidai.studio/","email":"hello@voidai.studio","sameAs":["https://x.com/voidaistudios","https://www.instagram.com/voidaistudios","https://www.youtube.com/@voidai.studios","https://discord.gg/EvSQDyuDD"]}</script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>AIwood · The database of AI films and AI actors</title>
+<meta name="description" content="AIwood is the database of AI cinema: AI short films, series and ad films, the AI actors who star in them, and every style from realistic to neon cyberpunk. By Void AI Studios.">
+<link rel="canonical" href="https://voidai.studio/aiwood/">
+<meta name="theme-color" content="#07080B">
+<meta name="color-scheme" content="dark">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="AIwood by Void AI Studios">
+<meta property="og:title" content="AIwood · The database of AI films and AI actors">
+<meta property="og:description" content="AIwood is the database of AI cinema: AI short films, series and ad films, the AI actors who star in them, and every style from realistic to neon cyberpunk. By Void AI Studios.">
+<meta property="og:url" content="https://voidai.studio/aiwood/">
+<meta property="og:image" content="https://voidai.studio/aiwood/og-aiwood.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:site" content="@voidaistudios">
+<link rel="icon" href="/assets/img/favicon.png" type="image/png">
+<link rel="preload" href="/assets/fonts/bebas-neue.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/assets/fonts/inter-var.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="aiwood.css?v=20261204">
+</head>
+<body data-page="home">
+<a class="skip" href="#main">Skip to content</a>
+<header class="aw-top"><div class="aw-wrap">
+<a class="aw-void" href="/" aria-label="Back to the Void AI Studios home page"><span aria-hidden="true">←</span> Void AI Studios</a>
+<a class="aw-logo" href="index.html" aria-label="AIwood home">AIWOOD</a>
+<nav class="aw-links" aria-label="Main">
+<a href="films.html">Films</a><a href="index.html#styles">Styles</a><a href="films.html?kind=Documentary">Documentaries</a><a href="actors.html">AI actors</a><a href="creators.html">Directors</a><a href="hire.html">Hire</a><a href="casting.html">Casting</a>
+</nav>
+<form class="aw-search" role="search" action="films.html">
+<svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#A7A294" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"></circle><path d="M20 20l-3.5-3.5"></path></svg>
+<label class="sr" for="aw-q">Search AIwood</label>
+<input id="aw-q" name="q" type="search" placeholder="Search films, AI actors, @usernames" autocomplete="off">
+</form>
+<a class="aw-acct" id="aw-acct" href="/account.html?next=%2Faiwood%2Fcasting.html">Sign in</a>
+<a class="aw-btn" href="casting.html">Register an AI actor</a>
+</div></header>
+<main id="main">
+
+<section class="aw-hero" aria-labelledby="hero-h" id="aw-hero"><div class="aw-wrap">
+<div class="aw-hero-text">
+<p class="aw-eyebrow"><span class="aw-dot"></span>New release</p>
+<h1 id="hero-h">AIwood</h1>
+<p class="aw-tagline">The database of AI films and AI actors.</p>
+</div>
+<div class="aw-hero-media"></div>
+</div></section>
+
+<section class="aw-sec" aria-labelledby="now-h" style="padding-bottom:24px"><div class="aw-wrap">
+<div class="aw-head"><div><p class="aw-eyebrow">Now showing</p><h2 class="aw-h2" id="now-h">New on AIwood</h2></div><a href="films.html">All films →</a></div>
+<div class="aw-grid films fit" id="aw-films"></div>
+</div></section>
+
+<section class="aw-sec" id="docs" aria-labelledby="docs-h" style="padding-bottom:24px"><div class="aw-wrap">
+<div class="aw-head"><div><p class="aw-eyebrow">New section</p><h2 class="aw-h2" id="docs-h">AI documentaries</h2></div><a href="films.html?kind=Documentary">All documentaries →</a></div>
+<div class="aw-grid films fit" id="aw-docs"></div>
+</div></section>
+
+<section class="aw-sec" id="aw-trend-sec" aria-labelledby="trend-h" style="padding-bottom:24px" hidden><div class="aw-wrap">
+<div class="aw-head"><div><p class="aw-eyebrow">Most watched</p><h2 class="aw-h2" id="trend-h">Trending on AIwood</h2></div><a href="films.html">All films →</a></div>
+<div class="aw-grid films fit" id="aw-trending"></div>
+</div></section>
+
+<section class="aw-sec" id="styles" aria-labelledby="styles-h" style="padding-bottom:24px"><div class="aw-wrap">
+<div class="aw-head"><div><p class="aw-eyebrow">Browse by style</p><h2 class="aw-h2" id="styles-h">Pick a look</h2></div><a href="films.html">All films →</a></div>
+<div class="aw-grid styles" id="aw-styles"></div>
+</div></section>
+
+<section class="aw-sec" aria-labelledby="stars-h"><div class="aw-wrap">
+<div class="aw-head"><div><p class="aw-eyebrow">AI actors</p><h2 class="aw-h2" id="stars-h">The cast of AI cinema</h2></div><a href="actors.html">All AI actors →</a></div>
+<div class="aw-grid actors" id="aw-actors"></div>
+</div></section>
+
+<section class="aw-sec alt" aria-labelledby="soon-h"><div class="aw-wrap">
+<p class="aw-eyebrow">Coming soon</p>
+<h2 class="aw-h2" id="soon-h" style="margin-bottom:28px">In the works</h2>
+<div class="aw-two">
+<div class="aw-box"><div class="aw-row"><span class="aw-kicker">Mind Code</span><span class="aw-badge">In the works</span></div><span class="aw-title">Shadow Protocol</span><span class="aw-sub">Her shadow stops copying her, because it's tired of being ignored.</span><span class="aw-sub">Starring <a href="actor.html?u=mira">MIRA</a></span>
+<button class="aw-btn sm ghost" type="button" data-notify-open="#n-shadow" style="align-self:flex-start;margin-top:6px">Notify me when it’s out</button>
+<form class="aw-signup" id="n-shadow" data-notify="soon:shadow-protocol" data-done="Done. We’ll email you the day it drops." hidden novalidate><label class="sr" for="n-shadow-e">Email for Shadow Protocol</label><input id="n-shadow-e" type="email" placeholder="you@email.com" autocomplete="email" required><button class="aw-btn sm" type="submit">Notify me</button><p class="aw-note" role="status"></p></form></div>
+<div class="aw-box"><div class="aw-row"><span class="aw-kicker">The Void Saga</span><span class="aw-badge">In the works</span></div><span class="aw-title">Don't Look Back</span><span class="aw-sub">One rule in the underworld server. You already know which one.</span><span class="aw-sub">Starring <a href="actor.html?u=theagent">THE AGENT</a></span>
+<button class="aw-btn sm ghost" type="button" data-notify-open="#n-dlb" style="align-self:flex-start;margin-top:6px">Notify me when it’s out</button>
+<form class="aw-signup" id="n-dlb" data-notify="soon:dont-look-back" data-done="Done. We’ll email you the day it drops." hidden novalidate><label class="sr" for="n-dlb-e">Email for Don't Look Back</label><input id="n-dlb-e" type="email" placeholder="you@email.com" autocomplete="email" required><button class="aw-btn sm" type="submit">Notify me</button><p class="aw-note" role="status"></p></form></div>
+</div>
+</div></section>
+
+<section class="aw-sec" aria-labelledby="cta-h"><div class="aw-wrap">
+<div class="aw-cta">
+<div style="flex:1 1 440px;display:flex;flex-direction:column;gap:14px">
+<p class="aw-eyebrow" style="margin:0">Casting is open</p>
+<h2 id="cta-h">Made an AI actor? <em>Get them cast.</em></h2>
+<p class="aw-lead" style="margin:0">Claim a @username, send a look sheet and pass the originality check. Selected actors get a verified profile and a filmography.</p>
+</div>
+<div style="flex:1 1 300px;display:flex;flex-direction:column;gap:16px">
+<ul class="aw-ticks"><li>Your own @username, held for your actor</li><li>A face nobody else can register after you</li><li>Reviewed by a person, not just a filter</li></ul>
+<div class="aw-btns"><a class="aw-btn" href="casting.html">Register an AI actor</a><a class="aw-btn ghost" href="casting.html#rules">Casting rules</a></div>
+</div>
+</div>
+</div></section>
+</main>
+<footer class="aw-foot">
+<div class="aw-wrap">
+<div class="aw-news"><div><p class="aw-eyebrow" style="margin:0 0 6px">The AIwood list</p><h2>New AI films every Friday</h2></div>
+<form class="aw-signup" data-notify="news" data-done="You’re in. First email this Friday." novalidate><label class="sr" for="aw-news-e">Email</label><input id="aw-news-e" type="email" name="email" placeholder="you@email.com" autocomplete="email" required><button class="aw-btn" type="submit">Join</button><p class="aw-note" role="status"></p></form></div>
+<div><a class="aw-logo" href="index.html">AIWOOD</a><p>The database of AI films and AI actors. By Void AI Studios, a <a href="https://deremar.com/">Deremar Services</a> venture.</p></div>
+<nav aria-label="Explore"><b>Explore</b><a href="films.html">Films</a><a href="films.html?kind=Documentary">AI documentaries</a><a href="index.html#styles">Styles</a><a href="actors.html">AI actors</a><a href="creators.html">Directors &amp; studios</a><a href="hire.html">Hire a creator</a></nav>
+<nav aria-label="Creators"><b>Creators</b><a href="casting.html">Register an AI actor</a><a href="casting.html#film">Submit a film</a><a href="casting.html#creator">Register as a director, studio or creator</a><a href="casting.html#season">Upload a whole season</a><a href="casting.html#rules">Casting rules</a><a href="mailto:voidai.studio@gmail.com?subject=AIwood%3A%20report%20a%20likeness">Report a likeness</a></nav>
+<nav aria-label="Void"><b>Void AI Studios</b><a href="/">voidai.studio</a><a href="https://www.youtube.com/@voidai.studios" rel="noopener">YouTube</a><a href="https://www.instagram.com/voidaistudios/" rel="noopener">Instagram</a><a href="https://x.com/voidaistudios" rel="noopener">X</a><a href="https://discord.gg/EvSQDyuDD" rel="noopener">Discord</a><a href="mailto:hello@voidai.studio">hello@voidai.studio</a><a href="/privacy.html">Privacy</a><a href="/terms.html">Terms</a></nav>
+</div>
+<p class="aw-fine">Every actor on AIwood is AI-made and labelled. No AI actor may copy a real person's face, voice or name. Films belong to their creators; we link to them and never re-upload.</p>
+</footer>
+<script src="aiwood.js?v=20261204"></script>
+<script src="/assets/js/void-guide.js?v=20261129" defer></script>
+</body>
+</html>

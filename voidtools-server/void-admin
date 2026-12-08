@@ -1,0 +1,14 @@
+#!/usr/bin/env python3
+# void-admin: runs the Void admin tool as the site's own user, with the site's settings. Run as root over SSH.
+import os
+import sys
+if os.geteuid() != 0:
+    sys.exit("Run void-admin as root (it reads /etc/voidtools.env).")
+env = dict(os.environ)
+with open("/etc/voidtools.env", encoding="utf-8") as f:
+    for line in f:
+        line = line.strip()
+        if line and not line.startswith("#") and "=" in line:
+            k, v = line.split("=", 1)
+            env[k.strip()] = v.strip().strip('"').strip("'")
+os.execvpe("runuser", ["runuser", "-u", "voidtools", "--", "python3", "-I", "/opt/voidtools/void_admin.py"] + sys.argv[1:], env)

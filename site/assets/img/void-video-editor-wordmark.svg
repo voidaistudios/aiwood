@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 64" width="600" height="128" role="img" aria-label="Void Video Editor">
+  <rect width="300" height="64" fill="#07080B"/>
+  <g>
+    <rect x="1" y="1" width="62" height="62" rx="14" fill="#0F1115" stroke="#262932" stroke-width="2"/>
+    <path d="M14 13h8.5L32 37.5V48z" fill="#D4A84B"/>
+    <path d="M50 13h-8.5L37.6 23.1L43.4 25.8z" fill="#D4A84B"/>
+    <path d="M41.5 29.6L35.8 26.9L32 37.5V48z" fill="#D4A84B"/>
+    <path d="M28.5 15.5v8l6.5-4z" fill="#3DFF9A"/>
+    <rect x="12" y="53" width="40" height="2.2" rx="1.1" fill="#262932"/>
+    <rect x="12" y="53" width="15" height="2.2" rx="1.1" fill="#D4A84B"/>
+    <rect x="29.5" y="53" width="8" height="2.2" rx="1.1" fill="#D4A84B" opacity=".55"/>
+  </g>
+  <text x="80" y="31" font-family="'Bebas Neue','Oswald',Inter,Arial,sans-serif" font-weight="800" font-size="24" letter-spacing="3" fill="#E9E4D8">VOID</text>
+  <text x="80" y="54" font-family="'Bebas Neue','Oswald',Inter,Arial,sans-serif" font-weight="800" font-size="20" letter-spacing="2.4" fill="#D4A84B">VIDEO EDITOR</text>
+</svg>

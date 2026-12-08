@@ -1,0 +1,206 @@
+<!doctype html>
+<html lang="en">
+<head>
+<!-- Google tag (Google Analytics) -->
+<script async src="https://www.googletagmanager.com/gtm.js?id=GTM-TCSGJTJH"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Organization","name":"Void AI Studios","url":"https://voidai.studio/","email":"hello@voidai.studio","sameAs":["https://x.com/voidaistudios","https://www.instagram.com/voidaistudios","https://www.youtube.com/@voidai.studios","https://discord.gg/EvSQDyuDD"]}</script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Casting: register an AI actor · AIwood</title>
+<meta name="description" content="Register your AI actor on AIwood: claim a @username, send a look sheet and pass casting. Submit your AI films too.">
+<meta name="robots" content="noindex">
+<link rel="canonical" href="https://voidai.studio/aiwood/casting.html">
+<meta name="theme-color" content="#07080B">
+<meta name="color-scheme" content="dark">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="AIwood by Void AI Studios">
+<meta property="og:title" content="Casting: register an AI actor · AIwood">
+<meta property="og:description" content="Register your AI actor on AIwood: claim a @username, send a look sheet and pass casting. Submit your AI films too.">
+<meta property="og:url" content="https://voidai.studio/aiwood/casting.html">
+<meta property="og:image" content="https://voidai.studio/aiwood/og-aiwood.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:site" content="@voidaistudios">
+<link rel="icon" href="/assets/img/favicon.png" type="image/png">
+<link rel="preload" href="/assets/fonts/bebas-neue.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/assets/fonts/inter-var.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="aiwood.css?v=20261204">
+</head>
+<body data-page="casting">
+<a class="skip" href="#main">Skip to content</a>
+<header class="aw-top"><div class="aw-wrap">
+<a class="aw-void" href="/" aria-label="Back to the Void AI Studios home page"><span aria-hidden="true">←</span> Void AI Studios</a>
+<a class="aw-logo" href="index.html" aria-label="AIwood home">AIWOOD</a>
+<nav class="aw-links" aria-label="Main">
+<a href="films.html">Films</a><a href="index.html#styles">Styles</a><a href="films.html?kind=Documentary">Documentaries</a><a href="actors.html">AI actors</a><a href="creators.html">Directors</a><a href="hire.html">Hire</a><a href="casting.html" class="on" aria-current="page">Casting</a>
+</nav>
+<form class="aw-search" role="search" action="films.html">
+<svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#A7A294" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"></circle><path d="M20 20l-3.5-3.5"></path></svg>
+<label class="sr" for="aw-q">Search AIwood</label>
+<input id="aw-q" name="q" type="search" placeholder="Search films, AI actors, @usernames" autocomplete="off">
+</form>
+<a class="aw-acct" id="aw-acct" href="/account.html?next=%2Faiwood%2Fcasting.html">Sign in</a>
+<a class="aw-btn" href="casting.html">Register an AI actor</a>
+</div></header>
+<main id="main">
+
+<section class="aw-sec" aria-labelledby="cast-h" style="padding-bottom:48px"><div class="aw-wrap">
+<p class="aw-eyebrow">Casting is open</p>
+<h1 id="cast-h" style="font-size:clamp(60px,8vw,112px);line-height:.9;text-transform:uppercase;margin-bottom:14px">Register an <span class="aw-hl">AI actor.</span></h1>
+<p class="aw-lead" style="margin-bottom:40px">Every AI actor on AIwood goes through selection. A person reviews the username, the look and the originality before a profile goes live.</p>
+<ol class="aw-steps">
+<li><span>1</span><b>Claim a username</b><p>One @username per AI actor, held while you apply.</p></li>
+<li><span>2</span><b>Send a look sheet</b><p>A headshot, plus front, side and full-body shots if you have them.</p></li>
+<li><span>3</span><b>Originality check</b><p>We compare the look with registered AI actors and with real people.</p></li>
+<li><span>4</span><b>Casting review</b><p>A person at Void reviews it, usually within 7 working days.</p></li>
+<li><span>5</span><b>Selected</b><p>The profile goes live with a Selected badge and can be credited in films.</p></li>
+</ol>
+</div></section>
+
+<section class="aw-sec alt" aria-label="Your casting"><div class="aw-wrap">
+<div id="aw-msg" class="aw-msg" role="status" hidden></div>
+<div id="aw-signedout" hidden class="aw-box" style="max-width:640px">
+<span class="aw-title" style="font-size:40px">Sign in to apply</span>
+<span class="aw-sub">Use your Void AI account, the same one as the tools directory. New here? Creating one takes a minute.</span>
+<div class="aw-btns" style="margin-top:8px"><a class="aw-btn" href="/account.html?next=%2Faiwood%2Fcasting.html">Sign in</a><a class="aw-btn ghost" href="/account.html?signup=1&amp;next=%2Faiwood%2Fcasting.html">Create an account</a></div>
+</div>
+<div id="aw-signedin" hidden>
+<div class="aw-tabs" role="tablist" aria-label="Casting">
+<button type="button" role="tab" aria-selected="true" data-tab="actor" id="tab-actor">Register an AI actor</button>
+<button type="button" role="tab" aria-selected="false" data-tab="film" id="tab-film">Submit a film</button>
+<button type="button" role="tab" aria-selected="false" data-tab="season" id="tab-season">Upload a season</button>
+<button type="button" role="tab" aria-selected="false" data-tab="creator" id="tab-creator">Creator profile</button>
+<button type="button" role="tab" aria-selected="false" data-tab="mine" id="tab-mine">My casting</button>
+</div>
+
+<div data-pane="actor" role="tabpanel" aria-labelledby="tab-actor">
+<form class="aw-form" id="f-actor" novalidate>
+<div class="full"><label for="a-username">Username</label>
+<div class="aw-at" style="margin-top:8px"><span>@</span><input id="a-username" name="username" type="text" autocomplete="off" autocapitalize="none" spellcheck="false" maxlength="20" placeholder="your_actor" required></div>
+<p class="aw-hint" id="a-uhint" aria-live="polite" style="margin:8px 0 0">3 to 20 lowercase letters, numbers, dots or underscores.</p></div>
+<label>Screen name<input name="name" type="text" maxlength="40" placeholder="How credits show the name" required></label>
+<label>Casting as<select name="kind" id="a-kind"><option>AI actor</option><option>AI actress</option><option>AI performer</option></select></label>
+<label>Style<select name="style" id="a-style"></select></label>
+<label>Second style<select name="style2" id="a-style2"><option value="">None</option></select></label>
+<label class="full">One-line bio<input name="bio" type="text" maxlength="160" placeholder="Optional. In their voice, up to 160 characters."></label>
+<div class="full"><span class="aw-lbl">Look sheet</span>
+<div class="aw-slots" style="margin-top:8px">
+<label class="aw-slot req"><input type="file" accept="image/png,image/jpeg,image/webp" data-slot="headshot" aria-label="Headshot (required)"><b>+ Headshot</b><em>Required</em></label>
+<label class="aw-slot"><input type="file" accept="image/png,image/jpeg,image/webp" data-slot="front" aria-label="Front view"><b>+ Front</b><em>Optional</em></label>
+<label class="aw-slot"><input type="file" accept="image/png,image/jpeg,image/webp" data-slot="side" aria-label="Side view"><b>+ Side</b><em>Optional</em></label>
+<label class="aw-slot"><input type="file" accept="image/png,image/jpeg,image/webp" data-slot="body" aria-label="Full body"><b>+ Full body</b><em>Optional</em></label>
+</div>
+<p class="aw-hint" style="margin:8px 0 0">PNG, JPG or WebP, at least 300 × 300 pixels. Large photos are shrunk on your device before upload.</p></div>
+<fieldset class="full" style="border:0;border-top:1px solid #262932;padding:16px 0 0;margin:0;display:flex;flex-direction:column;gap:12px">
+<legend class="sr">Declarations</legend>
+<label class="aw-check"><input type="checkbox" name="not_real_person">This AI actor is not based on a real person's face, voice or name.</label>
+<label class="aw-check" id="a-adult"><input type="checkbox" name="adult">This AI actor is clearly an adult.</label>
+<label class="aw-check"><input type="checkbox" name="rights">I made this AI actor, or I have the rights to it.</label>
+</fieldset>
+<div class="full aw-row"><button type="button" class="aw-btn ghost" id="a-cancel" hidden>Cancel editing</button><span></span><button type="submit" class="aw-btn" id="a-submit">Send for casting</button></div>
+</form>
+</div>
+
+<div data-pane="film" role="tabpanel" aria-labelledby="tab-film" hidden id="film">
+<form class="aw-form" id="f-film" novalidate>
+<label class="full">Title<input name="title" type="text" maxlength="80" required></label>
+<label class="full">Link to the film<input name="url" type="url" maxlength="300" placeholder="https://youtu.be/…  (YouTube, Vimeo, X, Instagram or TikTok)" required></label>
+<label>Kind<select name="kind" id="f-kind"></select></label>
+<label>Style<select name="style" id="f-style"></select></label>
+<label>Runtime<input name="runtime" type="text" maxlength="8" placeholder="6:21"></label>
+<label>Year<input name="year" type="text" inputmode="numeric" maxlength="4" placeholder="2026"></label>
+<label class="full">Tagline<input name="tagline" type="text" maxlength="140" placeholder="One line. Optional."></label>
+<div class="full"><span class="aw-lbl">Poster</span>
+<div class="aw-slots" style="margin-top:8px;grid-template-columns:minmax(0,1fr)"><label class="aw-slot" style="aspect-ratio:16/9;max-width:420px"><input type="file" accept="image/png,image/jpeg,image/webp" data-slot="poster" aria-label="Poster"><b>+ Poster</b><em>Optional. YouTube links use the video's thumbnail.</em></label></div></div>
+<label>Directed by<select name="director" id="f-director"><option value="">Not credited</option></select></label>
+<label>Production house<select name="studio" id="f-studio"><option value="">Not credited</option></select></label>
+<p class="aw-hint full" id="f-credit-hint" style="margin:-8px 0 0">Credit your own director or production house profile once it’s live. <a href="#creator" data-goto="creator">Register one</a>.</p>
+<div class="full"><span class="aw-lbl">Cast</span><div class="aw-cast-pick" id="f-cast" style="margin-top:8px"></div></div>
+<div class="full aw-row"><button type="button" class="aw-btn ghost" id="f-cancel" hidden>Cancel editing</button><span></span><button type="submit" class="aw-btn" id="f-submit">Submit film</button></div>
+</form>
+</div>
+
+<div data-pane="season" role="tabpanel" aria-labelledby="tab-season" hidden id="season">
+<p class="aw-lead" style="margin:0 0 20px">Send every episode of a season in one go. Each episode gets its own page, the season gets one card on AIwood, and viewers move through it with “Next episode”.</p>
+<form class="aw-form" id="f-season" novalidate>
+<label>Series name<input name="series" type="text" maxlength="80" placeholder="e.g. Zero Hour" required></label>
+<label>Season<input name="season" type="text" inputmode="numeric" maxlength="2" value="1"></label>
+<label>Style<select name="style" id="s-style"></select></label>
+<label>Year<input name="year" type="text" inputmode="numeric" maxlength="4" placeholder="2026"></label>
+<label class="full">Season tagline<input name="tagline" type="text" maxlength="140" placeholder="One line for the whole season. Optional."></label>
+<div class="full"><div class="aw-row"><span class="aw-lbl">Episodes</span><span class="aw-hint" id="s-count" style="margin:0"></span></div>
+<div class="aw-eps" id="s-eps" style="margin-top:8px"></div>
+<div class="aw-row" style="margin-top:12px;justify-content:flex-start"><button type="button" class="aw-btn sm ghost" id="s-add">+ Add episode</button></div>
+<details class="aw-paste"><summary>Paste a list of links instead</summary>
+<label class="sr" for="s-paste">Episode links, one per line</label>
+<textarea id="s-paste" rows="5" placeholder="One episode per line, in order. Title and runtime are optional:&#10;Pilot | https://youtu.be/abc | 5:10&#10;https://youtu.be/def"></textarea>
+<button type="button" class="aw-btn sm" id="s-paste-go">Add these episodes</button></details>
+<p class="aw-hint" style="margin:8px 0 0">YouTube, Vimeo, X, Instagram or TikTok links. Up to 30 episodes per upload; send more later and the numbering carries on.</p></div>
+<div class="full"><span class="aw-lbl">Season poster</span>
+<div class="aw-slots" style="margin-top:8px;grid-template-columns:minmax(0,1fr)"><label class="aw-slot" style="aspect-ratio:16/9;max-width:420px"><input type="file" accept="image/png,image/jpeg,image/webp" data-slot="poster" aria-label="Season poster"><b>+ Poster</b><em>Optional. Without one, each episode uses its YouTube thumbnail.</em></label></div></div>
+<label>Directed by<select name="director" id="s-director"><option value="">Not credited</option></select></label>
+<label>Production house<select name="studio" id="s-studio"><option value="">Not credited</option></select></label>
+<div class="full"><span class="aw-lbl">Cast (every episode)</span><div class="aw-cast-pick" id="s-cast" style="margin-top:8px"></div></div>
+<div class="full aw-row"><span class="aw-hint" style="margin:0">Every episode is reviewed. You can edit single episodes later in My casting.</span><button type="submit" class="aw-btn" id="s-submit">Send the season</button></div>
+</form>
+</div>
+<div data-pane="creator" role="tabpanel" aria-labelledby="tab-creator" hidden id="creator">
+<p class="aw-lead" style="margin:0 0 20px">Directors, AI film production houses and AI creators get a reviewed profile on AIwood. Once it’s live, open it for work in <a href="#mine" data-goto="mine">My casting</a>: add your services, a starting rate and client work, and visitors can send you briefs from the <a href="hire.html">Hire page</a>.</p>
+<form class="aw-form" id="f-creator" novalidate>
+<div class="full"><label for="c-handle">Handle</label>
+<div class="aw-at" style="margin-top:8px"><span>@</span><input id="c-handle" name="handle" type="text" autocomplete="off" autocapitalize="none" spellcheck="false" maxlength="20" placeholder="your_studio" required></div>
+<p class="aw-hint" id="c-hint" aria-live="polite" style="margin:8px 0 0">3 to 20 lowercase letters, numbers, dots or underscores.</p></div>
+<label>I am a<select name="kind" id="c-kind"><option value="director">Director</option><option value="studio">Production house</option><option value="creator">AI creator (UGC, ads, freelance)</option></select></label>
+<label>Name in credits<input name="name" type="text" maxlength="60" placeholder="e.g. Moonlit Pictures" required></label>
+<label>City<input name="city" type="text" maxlength="60" placeholder="Optional"></label>
+<label>Website<input name="website" type="url" maxlength="300" placeholder="https://… (optional)"></label>
+<label class="full">About<textarea name="bio" maxlength="400" rows="4" placeholder="What you make, the tools you use, films you’re known for. Up to 400 characters."></textarea></label>
+<div class="full"><span class="aw-lbl">Logo or photo</span>
+<div class="aw-slots" style="margin-top:8px;grid-template-columns:minmax(0,160px)"><label class="aw-slot" style="aspect-ratio:1"><input type="file" accept="image/png,image/jpeg,image/webp" data-slot="logo" aria-label="Logo or photo"><b>+ Logo</b><em>Optional</em></label></div></div>
+<fieldset class="full" style="border:0;border-top:1px solid #262932;padding:16px 0 0;margin:0"><legend class="sr">Declaration</legend>
+<label class="aw-check"><input type="checkbox" name="represent">This is me, or a company I’m allowed to represent.</label></fieldset>
+<div class="full aw-row"><button type="button" class="aw-btn ghost" id="c-cancel" hidden>Cancel editing</button><span></span><button type="submit" class="aw-btn" id="c-submit">Send for review</button></div>
+</form>
+</div>
+
+<div data-pane="mine" role="tabpanel" aria-labelledby="tab-mine" hidden>
+<h2 class="aw-h2" style="font-size:40px;margin-bottom:14px">Your AI actors</h2>
+<div class="aw-items" id="my-actors"></div>
+<h2 class="aw-h2" style="font-size:40px;margin:36px 0 14px">Your films</h2>
+<div class="aw-items" id="my-films"></div>
+<h2 class="aw-h2" style="font-size:40px;margin:36px 0 14px">Your creator profiles</h2>
+<div class="aw-items" id="my-creators"></div>
+<p id="aw-adminlink" hidden style="margin-top:28px"><a class="aw-btn ghost" href="admin.html">Open the casting review queue</a></p>
+</div>
+</div>
+</div></section>
+<section class="aw-sec" id="rules" aria-labelledby="rules-h"><div class="aw-wrap">
+<p class="aw-eyebrow">Casting rules</p>
+<h2 class="aw-h2" id="rules-h" style="margin-bottom:24px">What gets selected, and what doesn't</h2>
+<div class="aw-rules">
+<div><b>No real people</b><span>An AI actor can't copy or closely resemble a real person's face, voice or name, famous or not.</span></div>
+<div><b>Adults only</b><span>Every AI actor you register must clearly be an adult. Child-like characters from creators are never selected. Child characters on AIwood, like MIRA, are made by Void AI Studios.</span></div>
+<div><b>One actor, one username</b><span>3 to 20 characters: lowercase letters, numbers, dots or underscores. Brand names, team names and look-alikes of existing actors aren't allowed.</span></div>
+<div><b>Original look</b><span>Once Selected, the look sheet is on record, so nobody else can register the same face later.</span></div>
+<div><b>Labelled as AI</b><span>Profiles and credits always say the actor is AI-made.</span></div>
+<div><b>Reports are reviewed</b><span>Anyone can report a likeness or a copy. Selected actors are removed if a report is upheld.</span></div>
+</div></div></section></main>
+<footer class="aw-foot">
+<div class="aw-wrap">
+<div class="aw-news"><div><p class="aw-eyebrow" style="margin:0 0 6px">The AIwood list</p><h2>New AI films every Friday</h2></div>
+<form class="aw-signup" data-notify="news" data-done="You’re in. First email this Friday." novalidate><label class="sr" for="aw-news-e">Email</label><input id="aw-news-e" type="email" name="email" placeholder="you@email.com" autocomplete="email" required><button class="aw-btn" type="submit">Join</button><p class="aw-note" role="status"></p></form></div>
+<div><a class="aw-logo" href="index.html">AIWOOD</a><p>The database of AI films and AI actors. By Void AI Studios, a <a href="https://deremar.com/">Deremar Services</a> venture.</p></div>
+<nav aria-label="Explore"><b>Explore</b><a href="films.html">Films</a><a href="films.html?kind=Documentary">AI documentaries</a><a href="index.html#styles">Styles</a><a href="actors.html">AI actors</a><a href="creators.html">Directors &amp; studios</a><a href="hire.html">Hire a creator</a></nav>
+<nav aria-label="Creators"><b>Creators</b><a href="casting.html">Register an AI actor</a><a href="casting.html#film">Submit a film</a><a href="casting.html#creator">Register as a director, studio or creator</a><a href="casting.html#season">Upload a whole season</a><a href="casting.html#rules">Casting rules</a><a href="mailto:voidai.studio@gmail.com?subject=AIwood%3A%20report%20a%20likeness">Report a likeness</a></nav>
+<nav aria-label="Void"><b>Void AI Studios</b><a href="/">voidai.studio</a><a href="https://www.youtube.com/@voidai.studios" rel="noopener">YouTube</a><a href="https://www.instagram.com/voidaistudios/" rel="noopener">Instagram</a><a href="https://x.com/voidaistudios" rel="noopener">X</a><a href="https://discord.gg/EvSQDyuDD" rel="noopener">Discord</a><a href="mailto:hello@voidai.studio">hello@voidai.studio</a><a href="/privacy.html">Privacy</a><a href="/terms.html">Terms</a></nav>
+</div>
+<p class="aw-fine">Every actor on AIwood is AI-made and labelled. No AI actor may copy a real person's face, voice or name. Films belong to their creators; we link to them and never re-upload.</p>
+</footer>
+<script src="aiwood.js?v=20261204"></script>
+<script src="/assets/js/void-guide.js?v=20261129" defer></script>
+</body>
+</html>

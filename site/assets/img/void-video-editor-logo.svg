@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="512" height="512" role="img" aria-label="Void Video Editor">
+  <rect x="1" y="1" width="62" height="62" rx="14" fill="#0F1115" stroke="#262932" stroke-width="2"/>
+  <!-- V made of two clips; the right clip is spliced (cut + shifted) -->
+  <path d="M14 13h8.5L32 37.5V48z" fill="#D4A84B"/>
+  <path d="M50 13h-8.5L37.6 23.1L43.4 25.8z" fill="#D4A84B"/>
+  <path d="M41.5 29.6L35.8 26.9L32 37.5V48z" fill="#D4A84B"/>
+  <!-- play head -->
+  <path d="M28.5 15.5v8l6.5-4z" fill="#3DFF9A"/>
+  <!-- timeline -->
+  <rect x="12" y="53" width="40" height="2.2" rx="1.1" fill="#262932"/>
+  <rect x="12" y="53" width="15" height="2.2" rx="1.1" fill="#D4A84B"/>
+  <rect x="29.5" y="53" width="8" height="2.2" rx="1.1" fill="#D4A84B" opacity=".55"/>
+</svg>

@@ -1,0 +1,31 @@
+[Unit]
+Description=Void Voice engine (Kyutai Pocket TTS) for Void Voice Studio
+After=network.target
+
+[Service]
+Type=simple
+User=voidtools
+Group=voidtools
+Environment=VV_ROOT=/var/lib/voidtools/voice
+Environment=HF_HOME=/var/lib/voidvoice/hf
+Environment=VV_THREADS=2
+Environment=OMP_NUM_THREADS=2
+EnvironmentFile=-/etc/voidvoice.env
+ExecStart=/opt/voidvoice/venv/bin/python /opt/voidvoice/voice_engine.py
+Restart=on-failure
+RestartSec=5
+# keep the rest of the site fast: at most 2 of the 4 cores and 3 GB of memory, lower priority
+Nice=10
+CPUQuota=200%
+MemoryMax=3G
+NoNewPrivileges=true
+PrivateTmp=true
+ProtectSystem=strict
+ProtectHome=true
+ReadWritePaths=/var/lib/voidtools/voice /var/lib/voidvoice
+ProtectKernelTunables=true
+ProtectKernelModules=true
+ProtectControlGroups=true
+
+[Install]
+WantedBy=multi-user.target
