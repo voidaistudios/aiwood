@@ -1,0 +1,9 @@
+*.env
+!*.env.example
+__pycache__/
+*.pyc
+*.db
+*.sqlite3
+outbox/
+exports/
+.DS_Store
