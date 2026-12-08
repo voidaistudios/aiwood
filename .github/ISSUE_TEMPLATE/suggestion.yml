@@ -1,0 +1,14 @@
+name: Suggestion
+description: An idea to improve AIwood or a Void tool
+labels: [suggestion]
+body:
+  - type: input
+    id: where
+    attributes: {label: Which page or part?, placeholder: "e.g. AIwood film page, casting form, Void Voice"}
+  - type: textarea
+    id: idea
+    attributes: {label: What would you improve?}
+    validations: {required: true}
+  - type: textarea
+    id: why
+    attributes: {label: Why would it help?}
